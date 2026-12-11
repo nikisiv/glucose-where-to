@@ -139,6 +139,13 @@ body.cm #brow{display:flex}
 body.cm #hint{display:block}
 #brow{justify-content:space-between}
 #th{flex:1;text-align:left;color:#fff;font:italic 700 calc(33*var(--u))/1.2 var(--sans);padding-right:calc(20*var(--u))}
+#hint{left:0;width:max(14px,calc((100vw - var(--s))/2));transform:none;writing-mode:horizontal-tb;align-items:center;justify-content:center}
+body.cm #hint{display:flex}
+#hint span{writing-mode:vertical-rl;transform:rotate(180deg);font:italic 700 calc(30*var(--u))/1 var(--sans);white-space:nowrap}
+#hint{position:static;left:auto;top:auto;width:auto;height:auto;transform:none;writing-mode:horizontal-tb;display:none;margin:0 0 calc(30*var(--u));text-align:center;font:italic 700 calc(36*var(--u))/1.2 var(--sans);color:#fff;opacity:1;pointer-events:none}
+body.cm #hint{display:block}
+body.cm #cap{margin-bottom:calc(16*var(--u))}
+#hint span{writing-mode:horizontal-tb;transform:none;font:inherit}
 @media (prefers-reduced-motion:reduce){.bg,#msg{transition:none}.ico{animation:none}.ring{animation:none}.dot2{animation:none!important}.toast{animation:none}}
 </style>
 </head>
@@ -157,6 +164,7 @@ body.cm #hint{display:block}
   <h1 class="ttl"><span class="tl"><b>Glucose,</b></span><span class="tl"><b>where to?</b></span></h1>
   <p class="sub">A mini game about blood sugar, insulin and diabetes.</p>
   <div id="cap"></div>
+  <p id="hint"></p>
   <div id="head"></div>
   <section id="stage" role="img" aria-label="Illustrated story"></section>
   <footer>
@@ -164,7 +172,6 @@ body.cm #hint{display:block}
     <div id="ch"></div>
     <button class="btn" id="next" aria-label="Next scene">›</button>
   </footer>
-  <p id="hint"></p>
   <div id="brow"><span id="th">Tap these options to see what happens</span><button id="rs" type="button">Restart</button></div>
 </main>
 <script>
@@ -286,7 +293,7 @@ function ui(){
  cap.className=s.game?(gm.phase===1?'pg':gm.phase===2?'py':''):'';
  cap.innerHTML=s.t==='cmp'?'<span class="hf">insulin works</span><span class="hf dv">it doesn’t</span>':'<span style="flex:1;text-align:center">'+(s.cap||'tap to continue')+'</span>';
  const ch=document.getElementById('ch');ch.innerHTML='';if(s.t==='cmp'){[['cell',4],['bloodstream',5],['energy',6],['you',7]].forEach(([t,n])=>{const b=document.createElement('button');b.textContent=t;b.className=n===i?'on':'';b.onclick=()=>{if(n!==i)go(n)};ch.appendChild(b)})}
- footer.classList.toggle('tabs',s.t==='cmp');document.body.classList.toggle('cm',s.t==='cmp');document.getElementById('rs').classList.toggle('on',s.t==='cmp');document.getElementById('hint').textContent=s.t==='cmp'?'Drag the slider to see the comparison':'';
+ footer.classList.toggle('tabs',s.t==='cmp');document.body.classList.toggle('cm',s.t==='cmp');document.getElementById('rs').classList.toggle('on',s.t==='cmp');document.getElementById('hint').innerHTML=s.t==='cmp'?'<span>Drag the slider to see the comparison</span>':'';
  prev.style.visibility=i?'visible':'hidden';next.style.visibility=i<=2?'hidden':'visible';next.textContent=i===steps.length-1?'↺':'›';
  next.setAttribute('aria-label',i===steps.length-1?'Start again':'Next');
  head.innerHTML='';head.style.display='none';return;const p=document.createElement('div');p.className='pill';
