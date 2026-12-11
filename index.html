@@ -169,6 +169,11 @@ body.cm #cap{margin-bottom:calc(16*var(--u))}
 #end .ebtns{margin-top:auto;padding:calc(44*var(--u)) 0 calc(90*var(--u))}
 #cap{width:100vw;max-width:none;border-radius:0;height:calc(170*var(--u));padding:0 calc(60*var(--u))}
 @keyframes blk{0%,100%{opacity:1}50%{opacity:.6}}
+body.cm #cap{width:var(--s);border-radius:99px;position:relative;padding:0 calc(12*var(--u));gap:0;height:calc(170*var(--u))}
+body.cm #cap .hf{position:relative;z-index:1;flex:1}
+body.cm #cap .dv{border-left:0}
+#cap .hl{display:none}
+body.cm #cap .hl{display:block;position:absolute;z-index:0;top:calc(14*var(--u));bottom:calc(14*var(--u));width:calc((100% - calc(24*var(--u)))/2);left:calc(calc(12*var(--u)) + (100% - calc(24*var(--u)))/2*(1 - var(--p,1)));border-radius:99px;background:rgba(255,255,255,.55);transition:left .08s linear}
 @media (prefers-reduced-motion:reduce){.bg,.ov{transition:none}.ico{animation:none}.ring{animation:none}.dot2{animation:none!important}.toast{animation:none}}
 </style>
 </head>
@@ -237,7 +242,7 @@ const steps=[
 let i=0,busy=0,g=null,pos=50,tw=0,bgOn=0,bgK=-1,cmpEl=null;
 
 function setBg(n){if(n===bgK)return;bgK=n;const b=[$('#b1'),$('#b2')],x=b[bgOn^1];x.style.backgroundImage='url('+D[n]+')';x.classList.add('on');b[bgOn].classList.remove('on');bgOn^=1}
-function setPos(x){const was=pos;pos=x;if(!cmpEl)return;cmpEl.querySelector('.b').style.clipPath='inset(0 0 0 '+x+'%)';cmpEl.querySelector('.line').style.left=x+'%';if((was-50)*(x-50)<0)vib(8)}
+function setPos(x){const was=pos;pos=x;cap.style.setProperty('--p',(x/100).toFixed(3));if(!cmpEl)return;cmpEl.querySelector('.b').style.clipPath='inset(0 0 0 '+x+'%)';cmpEl.querySelector('.line').style.left=x+'%';if((was-50)*(x-50)<0)vib(8)}
 function tween(a,b,delay){cancelAnimationFrame(tw);setPos(a);if(RM){setPos(b);return}setTimeout(()=>{const t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/1100),e=1-Math.pow(1-p,3);setPos(a+(b-a)*e);if(p<1)tw=requestAnimationFrame(f)})()},delay)}
 function pick(k){tween(pos,k?0:100,0)}
 function at(e){cancelAnimationFrame(tw);const r=stage.getBoundingClientRect();setPos(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))}
@@ -329,7 +334,7 @@ function render(n,dive,org){
 function ui(){
  const s=steps[i];
  cap.className=s.game?(gm.phase===1?'pg':gm.phase===2?'py':''):'';
- cap.innerHTML=s.t==='cmp'?'<span class="hf">insulin works</span><span class="hf dv">it doesn’t</span>':'<span style="flex:1;text-align:center">'+(s.cap||'tap to continue')+'</span>';
+ cap.innerHTML=s.t==='cmp'?'<i class="hl"></i><span class="hf">insulin works</span><span class="hf dv">it doesn’t</span>':'<span style="flex:1;text-align:center">'+(s.cap||'tap to continue')+'</span>';
  const ch=document.getElementById('ch');ch.innerHTML='';if(s.t==='cmp'){[['cell',4],['bloodstream',5],['energy',6],['you',7]].forEach(([t,n])=>{const b=document.createElement('button');b.textContent=t;b.className=n===i?'on':'';b.onclick=()=>{if(n!==i)go(n)};ch.appendChild(b)})}
  footer.classList.toggle('tabs',s.t==='cmp');document.body.classList.toggle('cm',s.t==='cmp');document.getElementById('rs').classList.remove('on');document.getElementById('fin').style.display=s.t==='cmp'?'block':'none';document.getElementById('hint').innerHTML=s.t==='cmp'?'<span>Drag the slider to see the comparison</span>':'';
  prev.style.visibility=i?'visible':'hidden';next.style.visibility=i<=2?'hidden':'visible';next.textContent=i===steps.length-1?'↺':'›';
